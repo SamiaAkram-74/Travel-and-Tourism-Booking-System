@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Update {{ service }} price{% endblock %}
+{% block content %}<section class="container section narrow"><a class="link-text"
+        href="{{ url_for('bookings.admin_dashboard') }}">← Admin dashboard</a>
+    <div class="panel" style="margin-top:20px">
+        <h1>Update {{ service|lower }} price</h1>
+        <p>{{ item.title }}</p>
+        <form class="stack" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><label>{{
+                'Standard rate' if service=='Hotel' else 'Economy fare' if service=='Flight' else 'Price per traveler'
+                }} (PKR)<input type="number" name="price" min="1" max="10000000"
+                    value="{{ request.form.get('price',item.price) }}" required></label>{% if alternate %}<label>{{
+                alternate.label }} (PKR)<input type="number" name="alternate" min="1" max="10000000"
+                    value="{{ request.form.get('alternate',alternate.value) }}" required></label>{% endif %}<button
+                class="button">Save changes</button><small>New rates apply to future reservations; existing bookings
+                preserve the saved price.</small></form>
+    </div>
+</section>{% endblock %}

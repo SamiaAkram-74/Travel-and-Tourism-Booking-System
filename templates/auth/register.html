@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Create account
+{% endblock %}
+
+
+<!-- Link CSS file -->
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+
+<!-- Link JavaScript file -->
+{% block scripts %}
+    <script defer src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="container auth-layout">
+
+    <!-- Left-side introduction -->
+    <div class="auth-aside">
+
+        <span>✳ ExploreVista</span>
+
+        <h1>The world is waiting.</h1>
+
+        <p>
+            Create your account to reserve trips and manage
+            all your bookings in one place.
+        </p>
+
+    </div>
+
+
+    <!-- Registration card -->
+    <div class="auth-card">
+
+        <h1>Create account</h1>
+
+        <p>Start planning your next adventure.</p>
+
+
+        <!-- Registration form -->
+        <form method="post" class="stack" data-register>
+
+            <!-- CSRF security token -->
+            <input type="hidden" 
+                   name="_csrf" 
+                   value="{{ csrf_token() }}">
+
+
+            <!-- Full name -->
+            <label>
+                Full name
+
+                <input name="name"
+                       required
+                       minlength="2"
+                       maxlength="80"
+                       value="{{ request.form.get('name', '') }}"
+                       autocomplete="name">
+            </label>
+
+
+            <!-- Email address -->
+            <label>
+                Email address
+
+                <input type="email"
+                       name="email"
+                       required
+                       maxlength="254"
+                       value="{{ request.form.get('email', '') }}"
+                       autocomplete="email">
+            </label>
+
+
+            <!-- Password -->
+            <label>
+                Password
+
+                <input type="password"
+                       name="password"
+                       required
+                       minlength="8"
+                       maxlength="128"
+                       autocomplete="new-password">
+
+                <small>At least 8 characters.</small>
+            </label>
+
+
+            <!-- Confirm password -->
+            <label>
+                Confirm password
+
+                <input type="password"
+                       name="confirm_password"
+                       required
+                       minlength="8"
+                       maxlength="128"
+                       autocomplete="new-password">
+            </label>
+
+
+            <!-- Show password checkbox -->
+            <label class="check-label">
+
+                <input type="checkbox" data-show-password>
+
+                Show passwords
+
+            </label>
+
+
+            <!-- Submit button -->
+            <button class="button">
+                Create account
+            </button>
+
+        </form>
+
+
+        <!-- Link to login page -->
+        <p class="auth-switch">
+
+            Already registered?
+
+            <a href="{{ url_for('auth.login') }}">
+                Sign in
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

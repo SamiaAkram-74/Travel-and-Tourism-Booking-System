@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Booking details{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/bookings.css') }}">{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static',filename='js/bookings.js') }}"></script>{% endblock %}
+{% block content %}<section class="container section narrow">
+    <div class="panel confirmation"><span class="confirmation-mark">{{ '✓' if booking.status=='Confirmed' else '×'
+            }}</span>
+        <h1>Booking {{ booking.status|lower }}</h1>
+        <p>Reference: <strong>{{ booking.reference }}</strong></p><span class="status {{ booking.status|lower }}">{{
+            booking.status }}</span>
+        <hr>
+        <div class="summary-row"><span>Service</span><strong>{{ booking.item_title }}</strong></div>
+        <div class="summary-row"><span>{{ 'Check-in' if booking.service_type=='hotel' else 'Travel date'
+                }}</span><strong>{{ booking.start_date }}</strong></div>{% if booking.service_type=='hotel' %}<div
+            class="summary-row"><span>Check-out</span><strong>{{ booking.end_date }}</strong></div>{% endif %}<div
+            class="summary-row"><span>Option</span><strong>{{ booking.booking_option }}</strong></div>
+        <div class="summary-row"><span>Quantity</span><strong>{{ booking.quantity }}</strong></div>
+        <div class="summary-row"><span>Subtotal</span><strong>{{ booking.subtotal|money }}</strong></div>
+        <div class="summary-row"><span>Discount</span><strong>{{ booking.discount|money }}</strong></div>
+        <div class="summary-row total"><span>Total</span><strong>{{ booking.total_price|money }}</strong></div>
+        <p class="notice">Demo reservation. No payment has been charged.</p>
+        <div class="actions"><a class="button" href="{{ url_for('bookings.listing') }}">My bookings</a><button
+                class="button outline" type="button" data-print>Print / save PDF</button></div>
+    </div>
+</section>{% endblock %}

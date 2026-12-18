@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Page title -->
+    <title>
+        {% block title %}ExploreVista{% endblock %} | Travel & Tourism
+    </title>
+    <!-- Common CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Page-specific CSS -->
+    {% block styles %}
+    {% endblock %}
+    <!-- Premium CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css') }}">
+    <!-- Common JavaScript file -->
+    <script defer src="{{ url_for('static', filename='js/main.js') }}">
+    </script>
+    <!-- Page-specific JavaScript -->
+    {% block scripts %}
+    {% endblock %}
+</head>
+
+<body>
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <div class="nav-wrap">
+            <!-- Website logo -->
+            <a class="brand" href="{{ url_for('index') }}">
+
+                <span class="brand-mark">✳</span>
+                <span class="brand-word">
+                    Explore<span>Vista</span>
+                    <small>TRAVEL</small>
+                </span>
+            </a>
+
+            <!-- Mobile navigation button -->
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" type="button">
+                ☰
+            </button>
+
+            <!-- ================= NAVIGATION ================= -->
+            <nav class="main-nav" aria-label="Main navigation">
+
+                <!-- Home -->
+                <a class="{{ 'active' if request.endpoint == 'index' else '' }}" href="{{ url_for('index') }}">
+                    Home
+                </a>
+
+                <!-- Tours -->
+                <a class="{{ 'active' if request.blueprint == 'destinations' else '' }}"
+                    href="{{ url_for('destinations.listing') }}">
+                    Tours
+                </a>
+
+                <!-- Hotels -->
+                <a class="{{ 'active' if request.blueprint == 'hotels' else '' }}"
+                    href="{{ url_for('hotels.listing') }}">
+                    Hotels
+                </a>
+
+                <!-- Flights -->
+                <a class="{{ 'active' if request.blueprint == 'transportation' else '' }}"
+                    href="{{ url_for('transportation.listing') }}">
+                    Flights
+                </a>
+
+                <!-- Check whether the user is logged in -->
+                {% if g.user %}
+
+                <!-- Booking history -->
+                <a href="{{ url_for('bookings.listing') }}">
+                    My bookings
+                </a>
+
+                <!-- Admin link is shown only to administrators -->
+                {% if g.user.role == 'admin' %}
+                <a href="{{ url_for('bookings.admin_dashboard') }}">
+                    Admin
+                </a>
+                {% endif %}
+
+                <!-- User profile -->
+                <a href="{{ url_for('auth.profile') }}">
+                    Profile
+                </a>
+
+                <!-- Logout form -->
+                <form method="post" action="{{ url_for('auth.logout') }}">
+                    <!-- CSRF security token -->
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <button class="button outline small">
+                        Sign out
+                    </button>
+                </form>
+
+                <!-- Navigation for users who are not logged in -->
+                {% else %}
+                <!-- Login page -->
+                <a href="{{ url_for('auth.login') }}">
+                    Sign in
+                </a>
+
+                <!-- Registration page -->
+                <a class="button small" href="{{ url_for('auth.register') }}">
+                    Create account
+                </a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= FLASH MESSAGES ================= -->
+    <div class="flash-area" aria-live="polite">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="alert {{ category }}">
+            {{ message }}
+            <!-- Close notification button -->
+            <button type="button" class="dismiss" aria-label="Dismiss notification">
+                ×
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer premium-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Website information -->
+                <div>
+                    <a class="brand" href="{{ url_for('index') }}">
+                        <span class="brand-mark">✳</span>
+                        ExploreVista
+                    </a>
+                    <p>Discover a new side of Pakistan.</p>
+                </div>
+
+                <!-- Travel services -->
+                <div>
+                    <h3>Explore</h3>
+                    <a href="{{ url_for('destinations.listing') }}">
+                        Tours
+                    </a>
+                    <a href="{{ url_for('hotels.listing') }}">
+                        Hotels
+                    </a>
+                    <a href="{{ url_for('transportation.listing') }}">
+                        Flights
+                    </a>
+                </div>
+
+                <!-- Account links -->
+                <div>
+                    <h3>My account</h3>
+                    <a href="{{ url_for('bookings.listing') }}">
+                        My bookings
+                    </a>
+                    <a href="{{ url_for('auth.profile') }}">
+                        Profile
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer bottom information -->
+            <div class="footer-bottom">
+                <span>
+                    © ExploreVista · Academic demonstration
+                </span>
+                <span>
+                    Sample inventory · No actual payments
+                </span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

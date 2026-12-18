@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Hotels & stays{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/hotels.css') }}">{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static',filename='js/hotels.js') }}"></script>{% endblock %}
+{% block content %}<section class="page-banner hotel-banner">
+    <div class="container">
+        <h1>Hotels & stays</h1>
+        <p>Find your ideal stay, from mountain lodges to city hotels.</p>
+    </div>
+</section>
+<section class="container section">
+    <form class="filters" method="get"><label>Location<input name="q" placeholder="City or hotel name"
+                value="{{ q }}"></label><label>Star rating<select name="stars">
+                <option value="">Any rating</option>{% for n in ['3','4','5'] %}<option value="{{ n }}" {% if stars==n
+                    %}selected{% endif %}>{{ n }}+ stars</option>{% endfor %}
+            </select></label><label>Nightly budget<select name="budget">
+                <option value="">Any budget</option>{% for amount in [5000,7500,10000,15000] %}<option
+                    value="{{ amount }}" {% if budget==amount|string %}selected{% endif %}>{{ amount|money }}</option>{%
+                endfor %}
+            </select></label><label>Sort by<select name="sort">
+                <option value="recommended" {% if sort=='recommended' %}selected{% endif %}>Recommended</option>
+                <option value="price_low" {% if sort=='price_low' %}selected{% endif %}>Price: low to high</option>
+                <option value="price_high" {% if sort=='price_high' %}selected{% endif %}>Price: high to low</option>
+            </select></label><button class="button">Search</button><a class="button outline"
+            href="{{ url_for('hotels.listing') }}">Clear</a></form>
+    <div class="results-label">{{ hotels|length }} hotel{{ '' if hotels|length==1 else 's' }} found</div>
+    <div class="card-grid">
+        {% for hotel in hotels %}<article class="listing-card">
+            <div class="art hotel-art {{ hotel.theme }}"><span>Stay in {{ hotel.location }}</span></div>
+            <div class="card-body"><span class="stars" aria-label="{{ hotel.stars }} stars">{{ '★' * hotel.stars
+                    }}</span>
+                <h3>{{ hotel.title }}</h3>
+                <p>{{ hotel.description|truncate(105) }}</p>
+                <div class="card-bottom">
+                    <div><strong>{{ hotel.price|money }}</strong><small> / room/night</small></div><a
+                        class="button small" href="{{ url_for('hotels.detail',item_id=hotel.id) }}">View hotel</a>
+                </div>
+            </div>
+        </article>{% else %}<div class="empty">No hotels match your search.</div>{% endfor %}</div>
+</section>{% endblock %}

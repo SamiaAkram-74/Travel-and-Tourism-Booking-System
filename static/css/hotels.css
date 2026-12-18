@@ -1,0 +1,38 @@
+/* Member 3 — hotel styles. */
+.hotel-banner {
+    background: #e8f1f3
+}
+
+.stars {
+    color: #ad7818;
+    letter-spacing: 2px;
+    font-size: .88rem
+}
+
+.hotel-art {
+    height: 175px
+}
+
+.detail-art.hotel-art {
+    height: 300px
+}
+
+.amenities {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 18px 0
+}
+
+.amenities span {
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: #e7f3ee;
+    color: #275d50
+}
+
+@media(max-width:490px) {
+    .amenities {
+        grid-template-columns: 1fr
+    }
+}

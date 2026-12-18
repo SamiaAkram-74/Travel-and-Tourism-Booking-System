@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ tour.title }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/destinations.css') }}">{% endblock %}
+{% block content %}<section class="container section"><a class="link-text"
+        href="{{ url_for('destinations.listing') }}">← All tours</a>
+    <div class="detail-layout">
+        <div>
+            <div class="detail-art art {{ tour.theme }}"><span>{{ tour.location }}</span></div>
+            <h1>{{ tour.title }}</h1>
+            <p class="meta">{{ tour.location }} · {{ tour.duration }}</p>
+            <h2>About this tour</h2>
+            <p>{{ tour.description }}</p>
+            <h2>Trip itinerary</h2>
+            <div class="itinerary">{% for step in tour.itinerary.split('|') %}<div class="itinerary-row"><span>{{
+                        loop.index }}</span>
+                    <p>{{ step }}</p>
+                </div>{% endfor %}</div>
+            <h2>Package details</h2>
+            <ul class="feature-list">
+                <li>Guided sightseeing itinerary</li>
+                <li>Duration: {{ tour.duration }}</li>
+                <li>Group capacity: {{ tour.capacity }} travelers per departure date</li>
+            </ul>
+        </div>
+        <aside class="panel booking-panel"><span class="meta">Package price</span>
+            <h2>{{ tour.price|money }}</h2>
+            <p>Per traveler · Choose a departure date at checkout.</p><a class="button full"
+                href="{{ url_for('bookings.checkout',service_type='tour',item_id=tour.id) }}">Book this
+                tour</a><small>Sample inventory — no real payment is collected.</small>
+        </aside>
+    </div>
+</section>{% endblock %}

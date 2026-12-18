@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% block title %}Admin dashboard{% endblock %}
+{% block content %}<section class="page-banner">
+    <div class="container">
+        <h1>Admin dashboard</h1>
+        <p>View customer reservations and manage sample catalogue prices.</p>
+    </div>
+</section>
+<section class="container section">
+    <div class="metric-grid">
+        <div class="panel metric"><small>Customers</small><strong>{{ customers }}</strong></div>
+        <div class="panel metric"><small>Total bookings</small><strong>{{ stats.total }}</strong></div>
+        <div class="panel metric"><small>Confirmed</small><strong>{{ stats.confirmed }}</strong></div>
+        <div class="panel metric"><small>Demo revenue</small><strong>{{ stats.revenue|money }}</strong></div>
+    </div>
+    <section class="panel admin-section">
+        <h2>Reservations</h2>
+        <div class="table-scroll">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Travel date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>{% for b in rows %}<tr>
+                        <td>{{ b.reference }}</td>
+                        <td>{{ b.name }}</td>
+                        <td>{{ b.item_title }}<small>{{ b.booking_option }}</small></td>
+                        <td>{{ b.start_date }}</td>
+                        <td>{{ b.total_price|money }}</td>
+                        <td>{{ b.status }}</td>
+                        <td>{% if b.status=='Confirmed' %}<form method="post"
+                                action="{{ url_for('bookings.admin_cancel',booking_id=b.id) }}"><input type="hidden"
+                                    name="_csrf" value="{{ csrf_token() }}"><button
+                                    class="button outline small">Cancel</button></form>{% endif %}</td>
+                    </tr>{% else %}<tr>
+                        <td colspan="7">No reservations yet.</td>
+                    </tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    </section>
+    <section class="admin-section">
+        <div class="section-heading">
+            <h2>Catalogue prices</h2>
+        </div>
+        <div class="service-grid">{% for label,items,endpoint in
+            [('Tours',tours,'destinations.manage'),('Hotels',hotels,'hotels.manage'),('Flights',flights,'transportation.manage')]
+            %}<div class="panel">
+                <h3>{{ label }}</h3>{% for item in items %}<div class="manage-row">
+                    <div><strong>{{ item.title }}</strong><small>{{ item.price|money }}</small></div><a
+                        class="button outline small" href="{{ url_for(endpoint,item_id=item.id) }}">Edit</a>
+                </div>{% endfor %}
+            </div>{% endfor %}</div>
+    </section>
+</section>{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+
+<!-- Page title -->
+{% block title %}
+Something went wrong
+{% endblock %}
+
+
+{% block content %}
+
+<section class="container section">
+
+    <div class="empty">
+
+        <!-- Display error code and error name -->
+        <h1>
+            {{ error.code }} — {{ error.name }}
+        </h1>
+
+
+        <!-- Display error description -->
+        <p>
+            {{ error.description }}
+        </p>
+
+
+        <!-- Button to return to the homepage -->
+        <a class="button" href="{{ url_for('index') }}">
+            Return home
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

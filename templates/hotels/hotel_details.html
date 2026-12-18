@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ hotel.title }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/hotels.css') }}">{% endblock %}
+{% block content %}<section class="container section"><a class="link-text" href="{{ url_for('hotels.listing') }}">← All
+        hotels</a>
+    <div class="detail-layout">
+        <div>
+            <div class="detail-art art hotel-art {{ hotel.theme }}"><span>Stay in {{ hotel.location }}</span></div>
+            <h1>{{ hotel.title }}</h1>
+            <p class="meta">{{ hotel.location }} · <span class="stars" aria-label="{{ hotel.stars }} stars">{{ '★' *
+                    hotel.stars }}</span></p>
+            <div class="photo-strip"><img src="{{ url_for('static',filename='images/hotel.jpg') }}"
+                    alt="Illustrative room interior"><img
+                    src="{{ url_for('static',filename='images/' ~ ('hunza-hero.jpg' if hotel.theme=='mountain' else hotel.theme ~ '.jpg')) }}"
+                    alt="Illustrative destination"></div>
+            <h2>About this hotel</h2>
+            <p>{{ hotel.description }}</p>
+            <h2>Amenities</h2>
+            <div class="amenities">{% for amenity in hotel.amenities.split(', ') %}<span>✓ {{ amenity }}</span>{% endfor
+                %}</div>
+            <h2>Room choices</h2>
+            <div class="room-comparison">
+                <div class="panel">
+                    <h3>Standard</h3>
+                    <p>Comfortable essentials.</p><strong>{{ hotel.price|money }}/night</strong>
+                </div>
+                <div class="panel">
+                    <h3>Deluxe</h3>
+                    <p>Extra space and comfort.</p><strong>{{ hotel.deluxe_price|money }}/night</strong>
+                </div>
+            </div>
+            <p>{{ hotel.capacity }} rooms in total, shared across both categories in this academic model.</p>
+        </div>
+        <aside class="panel booking-panel"><span class="meta">Nightly rate</span>
+            <h2>{{ hotel.price|money }}</h2>
+            <p>Per room per night. Choose check-in and check-out dates at checkout.</p><a class="button full"
+                href="{{ url_for('bookings.checkout',service_type='hotel',item_id=hotel.id) }}">Reserve a
+                room</a><small>Sample inventory — no real payment is collected.</small>
+        </aside>
+    </div>
+</section>{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Flight {{ flight.flight_code }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/transportation.css') }}">{% endblock %}
+{% block content %}<section class="container section"><a class="link-text"
+        href="{{ url_for('transportation.listing') }}">← All flights</a>
+    <div class="detail-layout">
+        <div>
+            <h1>{{ flight.origin }} to {{ flight.destination }}</h1>
+            <p class="meta">{{ flight.title }} · {{ flight.flight_code }} · One-way</p>
+            <div class="panel route detail-route">
+                <div><strong>{{ flight.departure_time }}</strong><span>{{ flight.origin }}</span></div>
+                <div class="route-line"><small>{{ flight.duration }}</small><span>──────── ✈</span><small>Direct</small>
+                </div>
+                <div><strong>{{ flight.arrival_time }}</strong><span>{{ flight.destination }}</span></div>
+            </div>
+            <h2>Flight details</h2>
+            <ul class="feature-list">
+                <li>Economy: {{ flight.price|money }} per passenger</li>
+                <li>Business: {{ flight.business_price|money }} per passenger</li>
+                <li>{{ flight.capacity }} seats per sample departure date</li>
+                <li>Repeating daily schedule; select travel date during checkout</li>
+            </ul>
+        </div>
+        <aside class="panel booking-panel"><span class="meta">One-way fare</span>
+            <h2>{{ flight.price|money }}</h2>
+            <p>Per passenger.</p><a class="button full"
+                href="{{ url_for('bookings.checkout',service_type='flight',item_id=flight.id) }}">Book
+                flight</a><small>Fictional airline and schedule — academic demonstration.</small>
+        </aside>
+    </div>
+</section>{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/bookings.css') }}">{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static',filename='js/bookings.js') }}"></script>{% endblock %}
+{% block content %}<section class="container section"><a class="link-text" href="{{ back_url }}">← Back to details</a>
+    <h1>Complete your booking</h1>
+    <p>Choose your travel details and confirm your reservation.</p>
+    <div class="checkout-layout">
+        <div class="panel">
+            <h2>Reservation details</h2>
+            <form class="stack" method="post" id="checkout-form" data-type="{{ service_type }}"
+                data-availability="{{ url_for('bookings.availability',service_type=service_type,item_id=item.id) }}"
+                data-promo="{{ promo_code }}" data-discount="{{ promo_percent }}">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <label>{{ 'Room category' if service_type=='hotel' else 'Cabin class' if service_type=='flight' else
+                    'Tour type' }}<select name="option">{% for name,rate in choices.items() %}<option value="{{ name }}"
+                            data-price="{{ rate }}" {% if request.form.get('option')==name %}selected{% endif %}>{{ name
+                            }} — {{ rate|money }}</option>{% endfor %}</select></label>
+                <label>{{ 'Check-in date' if service_type=='hotel' else 'Travel date' }}<input type="date"
+                        name="start_date" required min="{{ today() }}"
+                        value="{{ request.form.get('start_date',today()) }}"></label>
+                {% if service_type=='hotel' %}<label>Check-out date<input type="date" name="end_date" required
+                        min="{{ today() }}" value="{{ request.form.get('end_date','') }}"></label>{% endif %}
+                <label>{{ 'Rooms' if service_type=='hotel' else ('Travelers' if service_type=='tour' else 'Passengers')
+                    }}<input type="number" name="quantity" min="1" max="10" required
+                        value="{{ request.form.get('quantity',1) }}"></label>
+                <p class="notice" id="availability-status" aria-live="polite">Choose your dates to check availability.
+                </p>
+                <label>Promo code (optional)<input name="coupon" maxlength="20"
+                        value="{{ request.form.get('coupon','') }}" placeholder="{{ promo_code }}"></label>
+                <div class="notice"><strong>Demonstration reservation</strong>
+                    <p>No payment or card details are collected. Your booking is saved to SQLite.</p>
+                </div>
+                <button class="button full">Confirm booking</button>
+            </form>
+        </div>
+        <aside class="panel summary"><span class="meta">{{ service_type|capitalize }}</span>
+            <h2>{{ item.title }}</h2>
+            <p id="rate-label">{{ item.price|money }} / {{ 'room/night' if service_type=='hotel' else 'person' }}</p>
+            <hr>
+            <div class="summary-row"><span>Quantity</span><strong id="summary-quantity">1</strong></div>{% if
+            service_type=='hotel' %}<div class="summary-row"><span>Nights</span><strong id="summary-nights">—</strong>
+            </div>{% endif %}<div class="summary-row"><span>Subtotal</span><strong id="summary-subtotal">—</strong>
+            </div>
+            <div class="summary-row"><span>Discount</span><strong id="summary-discount">—</strong></div>
+            <div class="summary-row total"><span>Estimated total</span><strong id="summary-total">—</strong></div>
+            <small>Final price and inventory are checked by the server.</small>
+        </aside>
+    </div>
+</section>{% endblock %}

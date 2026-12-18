@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Search flights{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/transportation.css') }}">{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static',filename='js/transportation.js') }}"></script>{% endblock %}
+{% block content %}
+<section class="page-banner flight-banner">
+    <div class="container">
+        <h1>Find a flight</h1>
+        <p>Compare one-way domestic flight routes in our sample schedule.</p>
+    </div>
+</section>
+<section class="container section">
+    <form class="filters" method="get" data-flight-search><label>From<select name="origin">
+                <option value="">Any city</option>{% for city in cities %}<option value="{{ city }}" {% if city==origin
+                    %}selected{% endif %}>{{ city }}</option>{% endfor %}
+            </select></label><button class="swap" type="button" data-swap
+            aria-label="Swap cities">⇄</button><label>To<select name="destination">
+                <option value="">Any city</option>{% for city in cities %}<option value="{{ city }}" {% if
+                    city==destination %}selected{% endif %}>{{ city }}</option>{% endfor %}
+            </select></label><label>Airline<select name="airline">
+                <option value="">Any airline</option>{% for a in airlines %}<option {% if airline==a %}selected{% endif
+                    %}>{{ a }}</option>{% endfor %}
+            </select></label><label>Sort by<select name="sort">
+                <option value="recommended" {% if sort=='recommended' %}selected{% endif %}>Recommended</option>
+                <option value="price_low" {% if sort=='price_low' %}selected{% endif %}>Price: low to high</option>
+                <option value="price_high" {% if sort=='price_high' %}selected{% endif %}>Price: high to low</option>
+            </select></label><button class="button">Search</button><a class="button outline"
+            href="{{ url_for('transportation.listing') }}">Clear</a></form>
+    <p class="results-label">{{ flights|length }} routes found · Sample daily schedules</p>
+    <div class="flight-list">{% for flight in flights %}<article class="flight-card">
+            <div class="airline"><span class="air-icon">✈</span>
+                <div><strong>{{ flight.title }}</strong><small>{{ flight.flight_code }}</small></div>
+            </div>
+            <div class="route">
+                <div><strong>{{ flight.departure_time }}</strong><span>{{ flight.origin }}</span></div>
+                <div class="route-line"><small>{{ flight.duration }}</small><span>──────── ✈</span><small>Direct</small>
+                </div>
+                <div><strong>{{ flight.arrival_time }}</strong><span>{{ flight.destination }}</span></div>
+            </div>
+            <div class="flight-price"><strong>{{ flight.price|money }}</strong><small> per passenger</small><a
+                    class="button small" href="{{ url_for('transportation.detail',item_id=flight.id) }}">View flight</a>
+            </div>
+        </article>{% else %}<div class="empty">No routes match your search.</div>{% endfor %}</div>
+</section>
+{% endblock %}

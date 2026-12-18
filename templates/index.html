@@ -1,0 +1,506 @@
+{% extends "base.html" %}
+
+
+<!-- Page title -->
+{% block title %}
+Travel deeper, discover Pakistan
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="premium-hero">
+
+    <div class="container hero-inner">
+
+        <div class="hero-copy">
+
+            <p class="hero-location">
+                PAKISTAN · YOUR NEXT ADVENTURE
+            </p>
+
+            <h1>
+                Go somewhere<br>
+                <em>extraordinary.</em>
+            </h1>
+
+            <p class="hero-lead">
+                From the Karakoram to the coast, find your next escape.
+                Discover stays, experiences and easy ways to get there.
+            </p>
+
+            <a href="{{ url_for('destinations.listing') }}" class="hero-link">
+
+                Explore destinations <span>→</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- Hero image location -->
+        <div class="hero-caption">
+
+            <span>•</span>
+
+            <div>
+                <strong>Hunza Valley</strong>
+                <small>Gilgit-Baltistan, Pakistan</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SEARCH SECTION ================= -->
+
+<section class="container search-dock">
+
+    <!-- Search tabs -->
+    <div class="search-tabs" role="tablist" aria-label="Travel search">
+
+        {% for key, icon, label in [
+        ('tours', '✦', 'Tours'),
+        ('hotels', '⌂', 'Stays'),
+        ('flights', '✈', 'Flights')
+        ] %}
+
+        <button type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}"
+            aria-controls="search-{{ key }}" data-search-tab="{{ key }}" class="{{ 'selected' if loop.first else '' }}">
+
+            <span>{{ icon }}</span>
+            {{ label }}
+
+        </button>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ================= TOUR SEARCH FORM ================= -->
+
+    <form class="travel-search" id="search-tours" action="{{ url_for('destinations.listing') }}"
+        data-search-panel="tours">
+
+
+        <!-- Destination input -->
+        <label>
+
+            Where to?
+
+            <input name="q" placeholder="Hunza, Swat, Lahore…">
+
+        </label>
+
+
+        <!-- Budget selection -->
+        <label>
+
+            Budget per person
+
+            <select name="budget">
+
+                <option value="">Any budget</option>
+
+                {% for v in [10000, 20000, 30000, 50000] %}
+
+                <option value="{{ v }}">
+                    {{ v | money }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </label>
+
+
+        <!-- Sorting options -->
+        <label>
+
+            Sort by
+
+            <select name="sort">
+
+                <option value="recommended">
+                    Recommended
+                </option>
+
+                <option value="price_low">
+                    Lowest price
+                </option>
+
+            </select>
+
+        </label>
+
+
+        <!-- Search button -->
+        <button class="button search-button">
+            Search tours →
+        </button>
+
+    </form>
+
+
+    <!-- ================= HOTEL SEARCH FORM ================= -->
+
+    <form class="travel-search" id="search-hotels" action="{{ url_for('hotels.listing') }}" data-search-panel="hotels"
+        hidden>
+
+
+        <!-- Hotel destination -->
+        <label>
+
+            Destination
+
+            <input name="q" placeholder="City or hotel">
+
+        </label>
+
+
+        <!-- Hotel rating -->
+        <label>
+
+            Star rating
+
+            <select name="stars">
+
+                <option value="">Any rating</option>
+
+                {% for n in [3, 4, 5] %}
+
+                <option value="{{ n }}">
+                    {{ n }}+ stars
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </label>
+
+
+        <!-- Hotel budget -->
+        <label>
+
+            Nightly budget
+
+            <select name="budget">
+
+                <option value="">Any budget</option>
+
+                {% for n in [5000, 7500, 10000, 15000] %}
+
+                <option value="{{ n }}">
+                    {{ n | money }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </label>
+
+
+        <!-- Search button -->
+        <button class="button search-button">
+            Search stays →
+        </button>
+
+    </form>
+
+
+    <!-- ================= FLIGHT SEARCH FORM ================= -->
+
+    <form class="travel-search" id="search-flights" action="{{ url_for('transportation.listing') }}"
+        data-search-panel="flights" hidden>
+
+
+        <!-- Departure city -->
+        <label>
+
+            From
+
+            <select name="origin">
+
+                <option value="">Any city</option>
+
+                {% for city in cities %}
+
+                <option>{{ city }}</option>
+
+                {% endfor %}
+
+            </select>
+
+        </label>
+
+
+        <!-- Arrival city -->
+        <label>
+
+            To
+
+            <select name="destination">
+
+                <option value="">Any city</option>
+
+                {% for city in cities %}
+
+                <option>{{ city }}</option>
+
+                {% endfor %}
+
+            </select>
+
+        </label>
+
+
+        <!-- Sorting options -->
+        <label>
+
+            Sort by
+
+            <select name="sort">
+
+                <option value="recommended">
+                    Recommended
+                </option>
+
+                <option value="price_low">
+                    Lowest price
+                </option>
+
+            </select>
+
+        </label>
+
+
+        <!-- Search button -->
+        <button class="button search-button">
+            Search flights →
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- ================= FEATURED DESTINATIONS ================= -->
+
+<section class="container section premium-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>Where will you go next?</h2>
+
+            <p>
+                Handpicked places to explore,
+                from mountain escapes to city adventures.
+            </p>
+
+        </div>
+
+        <a class="link-text" href="{{ url_for('destinations.listing') }}">
+
+            Explore all tours →
+
+        </a>
+
+    </div>
+
+
+    <!-- Dynamic tour cards -->
+    <div class="destination-grid">
+
+        {% for tour in tours %}
+
+        <article class="destination-tile {{ tour.theme }}">
+
+            <a href="{{ url_for('destinations.detail', item_id=tour.id) }}">
+
+                <div class="destination-overlay">
+
+                    <span>{{ tour.duration }}</span>
+
+                    <h3>{{ tour.title }}</h3>
+
+                    <p>
+                        {{ tour.location }} · From {{ tour.price | money }}
+                    </p>
+
+                </div>
+
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ================= DISCOUNT OFFER ================= -->
+
+<section class="container offer-wrap">
+
+    <div class="offer-banner">
+
+        <div>
+
+            <p class="offer-label">
+                TRAVEL OFFER
+            </p>
+
+            <h2>Your next adventure, for less.</h2>
+
+            <p>
+                Save 10% on a demo reservation with code
+                <strong>TRAVEL10</strong>.
+            </p>
+
+            <a class="button light" href="{{ url_for('destinations.listing') }}">
+
+                Browse tours →
+
+            </a>
+
+        </div>
+
+
+        <!-- Offer background image -->
+        <div class="offer-image"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURED HOTELS ================= -->
+
+<section class="container section premium-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>Stay somewhere special</h2>
+
+            <p>Find your perfect base for the journey.</p>
+
+        </div>
+
+        <a class="link-text" href="{{ url_for('hotels.listing') }}">
+
+            View stays →
+
+        </a>
+
+    </div>
+
+
+    <!-- Dynamic hotel cards -->
+    <div class="card-grid">
+
+        {% for hotel in hotels %}
+
+        <article class="listing-card stay-card">
+
+
+            <!-- Hotel image and location -->
+            <div class="art hotel-art {{ hotel.theme }}">
+
+                <span>{{ hotel.location }}</span>
+
+            </div>
+
+
+            <!-- Hotel information -->
+            <div class="card-body">
+
+                <span class="stars">
+                    {{ '★' * hotel.stars }}
+                </span>
+
+                <h3>{{ hotel.title }}</h3>
+
+                <p>{{ hotel.description | truncate(95) }}</p>
+
+
+                <!-- Hotel price and details button -->
+                <div class="card-bottom">
+
+                    <div>
+
+                        <strong>
+                            {{ hotel.price | money }}
+                        </strong>
+
+                        <small>per room / night</small>
+
+                    </div>
+
+                    <a class="button small outline" href="{{ url_for('hotels.detail', item_id=hotel.id) }}">
+
+                        View stay
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ================= TRAVEL PLANNING SECTION ================= -->
+
+<section class="container section">
+
+    <div class="plan-callout">
+
+        <div>
+
+            <h2>Your journey starts here.</h2>
+
+            <p>
+                Compare flights, find a cozy hotel and choose a guided tour.
+                Manage your reservations from one account.
+            </p>
+
+            <a class="button" href="{{ url_for('transportation.listing') }}">
+
+                Find a flight →
+
+            </a>
+
+        </div>
+
+
+        <!-- Travel planning image -->
+        <div class="plan-photo"></div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

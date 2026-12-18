@@ -1,0 +1,12 @@
+/* Member 2 — tours. Shared listing and detail components live in style.css. */
+.listing-card .art.mountain {
+    background-position: center 45%
+}
+
+.detail-art.mountain {
+    background-position: center 52%
+}
+
+.listing-card:hover {
+    border-color: #96bfb8
+}

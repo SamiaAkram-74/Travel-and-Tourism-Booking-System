@@ -1,0 +1,131 @@
+/* Member 4 — flight routes and cards. */
+.flight-banner {
+    background: #e5edf7
+}
+
+.swap {
+    border: 1px solid var(--line);
+    background: #f4f8f7;
+    border-radius: 9px;
+    min-height: 46px;
+    padding: 0 14px;
+    color: var(--teal);
+    font-size: 1.4rem
+}
+
+.flight-list {
+    display: grid;
+    gap: 14px
+}
+
+.flight-card {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    align-items: center;
+    gap: 22px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow)
+}
+
+.airline {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.air-icon {
+    font-size: 1.6rem;
+    color: var(--teal);
+    background: #e4f3f0;
+    border-radius: 12px;
+    padding: 10px 14px
+}
+
+.route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px
+}
+
+.route>div:not(.route-line) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 74px
+}
+
+.route strong {
+    font-size: 1.4rem
+}
+
+.route span {
+    font-size: .85rem;
+    color: var(--muted)
+}
+
+.route-line {
+    text-align: center;
+    color: var(--teal)
+}
+
+.route-line span {
+    color: var(--teal)
+}
+
+.flight-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px
+}
+
+.flight-price>strong {
+    font-size: 1.2rem
+}
+
+.detail-route {
+    margin: 24px 0
+}
+
+@media(max-width:850px) {
+    .flight-card {
+        grid-template-columns: 1fr 1.4fr
+    }
+
+    .flight-price {
+        grid-column: 1/-1;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between
+    }
+}
+
+@media(max-width:530px) {
+    .flight-card {
+        grid-template-columns: 1fr;
+        padding: 17px;
+        gap: 16px
+    }
+
+    .flight-price {
+        flex-wrap: wrap
+    }
+
+    .route {
+        gap: 8px
+    }
+
+    .route strong {
+        font-size: 1.2rem
+    }
+
+    .route-line span {
+        font-size: .7rem
+    }
+}

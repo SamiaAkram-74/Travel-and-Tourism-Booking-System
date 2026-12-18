@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Tours & destinations{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/destinations.css') }}">{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static',filename='js/destinations.js') }}"></script>{% endblock %}
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1>Tours & destinations</h1>
+        <p>Discover scenic valleys, vibrant cities and unforgettable experiences.</p>
+    </div>
+</section>
+<section class="container section">
+    <form class="filters" method="get"><label>Destination<input name="q" placeholder="Search by place or tour"
+                value="{{ q }}"></label><label>Maximum budget<select name="budget">
+                <option value="">Any budget</option>{% for amount in [10000,20000,30000,50000] %}<option
+                    value="{{ amount }}" {% if budget==amount|string %}selected{% endif %}>{{ amount|money }}</option>{%
+                endfor %}
+            </select></label><label>Sort by<select name="sort">
+                <option value="recommended" {% if sort=='recommended' %}selected{% endif %}>Recommended</option>
+                <option value="price_low" {% if sort=='price_low' %}selected{% endif %}>Price: low to high</option>
+                <option value="price_high" {% if sort=='price_high' %}selected{% endif %}>Price: high to low</option>
+            </select></label><button class="button">Search</button><a href="{{ url_for('destinations.listing') }}"
+            class="button outline">Clear</a></form>
+    <div class="results-label">{{ tours|length }} tour{{ '' if tours|length==1 else 's' }} found</div>
+    <div class="card-grid">
+        {% for tour in tours %}<article class="listing-card">
+            <div class="art {{ tour.theme }}"><span>{{ tour.location }}</span></div>
+            <div class="card-body"><span class="meta">{{ tour.duration }}</span>
+                <h3>{{ tour.title }}</h3>
+                <p>{{ tour.description|truncate(110) }}</p>
+                <div class="card-bottom">
+                    <div><strong>{{ tour.price|money }}</strong><small> / person</small></div><a class="button small"
+                        href="{{ url_for('destinations.detail',item_id=tour.id) }}">View tour</a>
+                </div>
+            </div>
+        </article>
+        {% else %}<div class="empty">No matching tours. Try a different destination.</div>{% endfor %}
+    </div>
+</section>
+{% endblock %}

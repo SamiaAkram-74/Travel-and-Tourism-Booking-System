@@ -1,0 +1,87 @@
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 930px;
+    margin: 50px auto;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    background: white
+}
+
+.auth-aside {
+    background: linear-gradient(180deg, #0e4e50b5, #0e3335e8), url('../images/hunza-hero.jpg') center/cover, #175955;
+    min-height: 480px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px
+}
+
+.auth-aside span {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: auto
+}
+
+.auth-aside h1 {
+    font-size: 2.7rem
+}
+
+.auth-aside p {
+    color: #e2f5f0
+}
+
+.auth-card {
+    padding: 42px
+}
+
+.auth-card h1 {
+    font-size: 2.1rem
+}
+
+.auth-switch {
+    margin: 22px 0 0;
+    font-size: .91rem
+}
+
+.auth-switch a {
+    font-weight: 700;
+    color: var(--teal)
+}
+
+.profile-avatar {
+    height: 60px;
+    width: 60px;
+    display: grid;
+    place-items: center;
+    background: #e2f2ee;
+    color: var(--teal-dark);
+    font-size: 1.8rem;
+    border-radius: 50%;
+    font-weight: 700;
+    margin-bottom: 14px
+}
+
+@media(max-width:680px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+        margin: 25px auto
+    }
+
+    .auth-aside {
+        min-height: 180px;
+        padding: 25px
+    }
+
+    .auth-aside h1 {
+        font-size: 2rem;
+        margin-top: 25px
+    }
+
+    .auth-card {
+        padding: 25px
+    }
+}

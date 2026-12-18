@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/bookings.css') }}">{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static',filename='js/bookings.js') }}"></script>{% endblock %}
+{% block content %}<section class="container section">
+    <div class="section-heading">
+        <div>
+            <h1>My bookings</h1>
+            <p>Manage all your reservations in one place.</p>
+        </div><a class="button" href="{{ url_for('destinations.listing') }}">Explore tours</a>
+    </div>
+    <form class="filters" method="get"><label>Status<select name="status">
+                <option value="">All reservations</option>{% for status in ["Confirmed","Cancelled"] %}<option {% if
+                    filter_status==status %}selected{% endif %}>{{ status }}</option>{% endfor %}
+            </select></label><button class="button small">Filter</button></form><br>{% if bookings %}<div
+        class="booking-list">{% for b in bookings %}<article class="panel reservation">
+            <div><span class="meta">{{ b.reference }} · {{ b.service_type|capitalize }}</span>
+                <h2>{{ b.item_title }}</h2><small>{{ b.booking_option }}</small>
+                <p>{{ b.start_date }}{% if b.service_type=='hotel' %} – {{ b.end_date }}{% endif %} · {{ b.quantity }}
+                    {{ 'room(s)' if b.service_type=='hotel' else 'traveler(s)' }}</p>
+            </div>
+            <div class="reservation-actions"><span class="status {{ b.status|lower }}">{{ b.status }}</span><strong>{{
+                    b.total_price|money }}</strong><a href="{{ url_for('bookings.confirmation',booking_id=b.id) }}"
+                    class="link-text">View details →</a>{% if b.status=='Confirmed' and b.start_date >= today() %}<form
+                    method="post" action="{{ url_for('bookings.cancel',booking_id=b.id) }}" data-cancel><input
+                        type="hidden" name="_csrf" value="{{ csrf_token() }}"><button
+                        class="button outline danger small">Cancel booking</button></form>{% endif %}</div>
+        </article>{% endfor %}</div>
+    {% else %}<div class="empty">
+        <h2>No bookings yet</h2>
+        <p>Browse tours, hotels or flights to start your journey.</p><a class="button"
+            href="{{ url_for('destinations.listing') }}">Find a tour</a>
+    </div>{% endif %}
+</section>{% endblock %}
